@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학 법정 · 위대한 과학자 AI 배심원단</title>
+<style>
+:root{
+  --ink:#0a0e14; --ink2:#0f151e; --ink3:#141c27;
+  --parch:#f6efe1; --parch2:#eee3cf; --parch3:#e2d4ba;
+  --brass:#c9a45c; --brass2:#e2c383; --brassd:#8a6b2f;
+  --crim:#a3323b; --crim2:#cf5a63;
+  --teal:#3f8b84; --teal2:#64b3aa;
+  --tx:#ece5d7; --mut:#8e99a6; --mut2:#67717e;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,sans-serif;
+  --serif:"Nanum Myeongjo","Noto Serif KR","Batang","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 700px at 78% -10%, rgba(201,164,92,.13), transparent 60%),
+    radial-gradient(900px 600px at 10% 0%, rgba(63,139,132,.10), transparent 55%),
+    var(--ink);
+  color:var(--tx); font-family:var(--sans); font-size:15px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px);
+}
+.app{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:0 26px 70px}
+
+/* ── top bar ─────────────────────────────── */
+.bar{
+  position:sticky; top:0; z-index:40; margin:0 -26px 0; padding:14px 26px 0;
+  background:linear-gradient(180deg, rgba(10,14,20,.97) 60%, rgba(10,14,20,.72) 100%);
+  backdrop-filter:blur(6px); border-bottom:1px solid rgba(201,164,92,.22);
+}
+.bar-in{display:flex; align-items:center; gap:22px; max-width:1188px; margin:0 auto}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.emblem{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--brassd);border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle at 35% 30%, #22293a, #0d1219 70%);
+  box-shadow:0 0 0 3px rgba(201,164,92,.08) inset}
+.emblem svg{width:23px;height:23px}
+.brand h1{margin:0; font-family:var(--serif); font-size:19px; letter-spacing:.12em; font-weight:600; color:#f3ead8}
+.brand p{margin:1px 0 0; font-size:10.5px; letter-spacing:.28em; color:var(--brass); text-transform:uppercase}
+.case-no{margin-left:auto; font-family:ui-monospace,monospace; font-size:11px; color:var(--mut); letter-spacing:.08em; border:1px solid rgba(201,164,92,.25); padding:5px 10px; border-radius:3px}
+.tabs{display:flex; gap:4px; margin-top:13px; overflow-x:auto}
+.tab{
+  appearance:none; border:0; background:transparent; color:var(--mut); font-family:var(--sans);
+  font-size:13.5px; padding:9px 15px 12px; cursor:pointer; position:relative; white-space:nowrap; letter-spacing:.02em;
+}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--brass2)}
+.tab.on::after{content:""; position:absolute; left:12px; right:12px; bottom:0; height:2px; background:linear-gradient(90deg,var(--brassd),var(--brass2),var(--brassd))}
+.tab .k{font-size:10px; opacity:.5; margin-right:6px; font-family:ui-monospace,monospace}
+.bar-line{max-width:1188px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.35),transparent)}
+
+/* ── generic ─────────────────────────────── */
+.view{display:none; animation:rise .45s cubic-bezier(.2,.7,.3,1)}
+.view.on{display:block}
+@keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.eyebrow{font-size:11px; letter-spacing:.3em; color:var(--brass); text-transform:uppercase; margin:34px 0 10px}
+.h2{font-family:var(--serif); font-size:31px; line-height:1.42; margin:0 0 10px; letter-spacing:-.01em; font-weight:600}
+.h2 em{font-style:normal; color:var(--brass2); border-bottom:1px solid rgba(201,164,92,.4); padding-bottom:2px}
+.lead{color:#b9c2cd; font-size:15px; max-width:74ch; margin:0}
+.small{font-size:12.5px; color:var(--mut)}
+.hr{height:1px;background:linear-gradient(90deg,rgba(201,164,92,.28),transparent); margin:26px 0}
+.btn{
+  appearance:none; cursor:pointer; font-family:var(--sans); font-size:14.5px; font-weight:600;
+  padding:13px 24px; border-radius:4px; border:1px solid var(--brassd); letter-spacing:.02em;
+  background:linear-gradient(180deg,#d8b877,#b28c42); color:#191206;
+  box-shadow:0 1px 0 rgba(255,255,255,.3) inset, 0 8px 22px -12px rgba(201,164,92,.9);
+  transition:transform .15s, filter .15s;
+}
+.btn:hover{filter:brightness(1.06); transform:translateY(-1px)}
+.btn:disabled{opacity:.4; cursor:not-allowed; transform:none; filter:none}
+.btn.ghost{background:transparent; color:var(--brass2); border:1px solid rgba(201,164,92,.4); box-shadow:none}
+.btn.ghost:hover{background:rgba(201,164,92,.08)}
+.btn.sm{padding:8px 14px; font-size:12.5px}
+.btn.danger{background:linear-gradient(180deg,#b8444d,#8d2b33); border-color:#7a232a; color:#fff6f2}
+
+/* ── desk (증언대) ───────────────────────── */
+.hero{display:grid; grid-template-columns:1.35fr .95fr; gap:34px; align-items:start; margin-top:30px}
+.hero-l .stamp{display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.16em; color:#d9c9a5;
+  border:1px solid rgba(201,164,92,.35); padding:5px 11px; border-radius:2px; background:rgba(201,164,92,.06)}
+.hero-l h2{font-family:var(--serif); font-size:44px; line-height:1.28; margin:16px 0 14px; letter-spacing:-.02em}
+.hero-l h2 span{color:var(--brass2)}
+.hero-l p{color:#b4bec9; font-size:15.5px; max-width:56ch; margin:0 0 8px}
+.hero-l .quote{margin-top:20px; padding-left:16px; border-left:2px solid var(--brassd); color:#cbbfa6; font-family:var(--serif); font-size:15px}
+
+.case-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:26px}
+.case{
+  text-align:left; cursor:pointer; border:1px solid rgba(201,164,92,.2); background:linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  border-radius:5px; padding:14px 15px; color:var(--tx); font-family:var(--sans); transition:.18s; position:relative; overflow:hidden;
+}
+.case:hover{border-color:rgba(201,164,92,.5); background:rgba(201,164,92,.07); transform:translateY(-2px)}
+.case.on{border-color:var(--brass); background:rgba(201,164,92,.12); box-shadow:0 0 0 1px rgba(201,164,92,.35)}
+.case .tag{font-size:10.5px; letter-spacing:.14em; color:var(--brass); display:block; margin-bottom:6px}
+.case b{display:block; font-size:14.5px; line-height:1.45; font-weight:600; color:#f1e9d9}
+.case small{display:block; color:var(--mut); font-size:11.5px; margin-top:5px}
+.case.on::after{content:"선택"; position:absolute; right:10px; top:10px; font-size:9.5px; letter-spacing:.1em; color:#1b1408; background:var(--brass); padding:2px 6px; border-radius:2px}
+
+.desk-panel{border:1px solid rgba(201,164,92,.22); border-radius:6px; background:linear-gradient(180deg,rgba(246,239,225,.055),rgba(246,239,225,.02)); padding:18px 18px 16px}
+.desk-panel h3{margin:0 0 4px; font-size:13px; letter-spacing:.18em; color:var(--brass); text-transform:uppercase}
+.desk-panel .sub{font-size:12px; color:var(--mut); margin:0 0 12px}
+textarea{
+  width:100%; min-height:214px; resize:vertical; border-radius:4px; padding:14px 15px;
+  background:rgba(6,9,13,.72); color:#e6dfd0; border:1px solid rgba(201,164,92,.22);
+  font-family:var(--sans); font-size:13.5px; line-height:1.85;
+}
+textarea:focus{outline:0; border-color:rgba(201,164,92,.65); box-shadow:0 0 0 3px rgba(201,164,92,.1)}
+.counter{display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:11.5px; color:var(--mut2)}
+.chips{display:flex; gap:7px; flex-wrap:wrap; margin-top:4px}
+.chip{font-size:11.5px; padding:5px 10px; border:1px solid rgba(201,164,92,.25); border-radius:20px; color:#cbbfa6; background:rgba(201,164,92,.05)}
+.desk-actions{display:flex; gap:10px; align-items:center; margin-top:16px; flex-wrap:wrap}
+.notice{margin-top:16px; font-size:11.5px; color:var(--mut2); line-height:1.7; border-top:1px dashed rgba(201,164,92,.16); padding-top:12px}
+
+/* juror medallions */
+.jury-l{margin-top:6px}
+.jury-preview{display:grid; gap:9px}
+.jp{display:flex; gap:12px; align-items:center; padding:11px 13px; border:1px solid rgba(255,255,255,.07); border-radius:5px; background:rgba(255,255,255,.022)}
+.jp .who b{display:block; font-size:13.5px; font-family:var(--serif); letter-spacing:.02em}
+.jp .who small{color:var(--mut); font-size:11px}
+.medal{width:44px;height:44px;flex:0 0 44px;border-radius:50%; display:grid;place-items:center; position:relative;
+  background:radial-gradient(circle at 35% 25%, #2c3446, #12171f 72%); border:1px solid rgba(201,164,92,.45); overflow:hidden}
+.medal::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(201,164,92,.18)}
+.medal svg{width:100%;height:100%}
+
+/* ── court ───────────────────────────────── */
+.court-head{display:flex; align-items:flex-start; gap:20px; margin-top:26px}
+.court-head .ttl{flex:1}
+.court-head h2{font-family:var(--serif); font-size:27px; margin:0 0 4px; line-height:1.35}
+.court-head .meta{display:flex; gap:10px; align-items:center; font-size:11.5px; color:var(--mut); flex-wrap:wrap}
+.badge{font-size:10.5px; letter-spacing:.12em; padding:3px 8px; border-radius:2px; border:1px solid rgba(201,164,92,.35); color:var(--brass2)}
+.badge.live{border-color:rgba(163,50,59,.6); color:#eab0b4; background:rgba(163,50,59,.14)}
+.rounds{display:flex; gap:6px}
+.rd{width:26px;height:26px;border-radius:50%; display:grid;place-items:center; font-size:11px; font-family:ui-monospace,monospace;
+  border:1px solid rgba(255,255,255,.14); color:var(--mut)}
+.rd.on{border-color:var(--brass); color:#1a1206; background:var(--brass); font-weight:700}
+.rd.done{border-color:rgba(63,139,132,.7); color:var(--teal2)}
+
+.bench{display:grid; grid-template-columns:repeat(4,1fr); gap:11px; margin-top:18px}
+.jcard{border:1px solid rgba(255,255,255,.08); border-radius:6px; padding:13px 13px 12px; background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)); position:relative; transition:.25s}
+.jcard.active{border-color:rgba(201,164,92,.55); box-shadow:0 0 0 1px rgba(201,164,92,.22), 0 12px 30px -22px rgba(201,164,92,.8)}
+.jcard.ack{border-color:rgba(63,139,132,.5)}
+.jcard .top{display:flex; gap:10px; align-items:center}
+.jcard b{font-family:var(--serif); font-size:14px; display:block; letter-spacing:.01em}
+.jcard small{color:var(--mut); font-size:10.5px; letter-spacing:.04em}
+.jcard .axis{font-size:10px; margin-top:9px; display:inline-block; padding:2px 7px; border-radius:2px; background:rgba(201,164,92,.13); color:var(--brass2); letter-spacing:.1em}
+.jcard .stat{margin-top:8px; font-size:11px; color:var(--mut2); display:flex; align-items:center; gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:#4a5462}
+.dot.q{background:var(--crim2); box-shadow:0 0 8px rgba(207,90,99,.8)}
+.dot.a{background:var(--teal2); box-shadow:0 0 8px rgba(100,179,170,.7)}
+
+.court-body{display:grid; grid-template-columns:1fr 322px; gap:20px; margin-top:20px; align-items:start}
+.transcript{border:1px solid rgba(255,255,255,.07); border-radius:6px; background:rgba(6,9,13,.45); padding:6px 0 0; max-height:560px; overflow:auto}
+.tr{display:grid; grid-template-columns:56px 1fr; gap:12px; padding:13px 18px 15px; border-bottom:1px solid rgba(255,255,255,.045); animation:rise .4s ease both}
+.tr:last-child{border-bottom:0}
+.tr .medal{width:40px;height:40px;flex:0 0 40px}
+.tr .nm{font-family:var(--serif); font-size:12.5px; color:#e7ddc9; display:flex; align-items:center; gap:8px; margin-bottom:3px}
+.tr .nm span{font-size:10px; color:var(--mut2); letter-spacing:.1em; font-family:var(--sans)}
+.tr .tx{font-size:13.5px; color:#cfd6df; line-height:1.8}
+.tr .tx q{color:#f0e7d3; font-style:normal; background:rgba(201,164,92,.12); padding:0 3px; border-radius:2px}
+.tr.me{background:rgba(246,239,225,.045)}
+.tr.me .tx{color:#e4dccb; font-family:var(--serif); font-size:14px}
+.tr.sys{display:block; padding:10px 18px; color:var(--mut2); font-size:11.5px; letter-spacing:.02em; border-bottom:1px dashed rgba(255,255,255,.06); line-height:1.75}
+.tr.sys b{color:var(--brass); font-weight:600}
+.tr.verdict-tr .tx{font-family:var(--serif); color:#f3e5c6}
+
+.composer{border:1px solid rgba(201,164,92,.28); border-radius:6px; padding:14px; background:linear-gradient(180deg,rgba(201,164,92,.08),rgba(201,164,92,.02)); position:sticky; top:132px}
+.composer h4{margin:0 0 3px; font-size:12px; letter-spacing:.18em; color:var(--brass); text-transform:uppercase}
+.composer p{margin:0 0 10px; font-size:11.5px; color:var(--mut); line-height:1.6}
+.composer textarea{min-height:132px; font-size:13px}
+.composer .btns{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+.evidence{margin-top:12px; padding:10px 12px; border:1px dashed rgba(201,164,92,.3); border-radius:4px; background:rgba(0,0,0,.22)}
+.evidence b{font-size:11px; letter-spacing:.1em; color:var(--brass2); display:block; margin-bottom:5px}
+.evidence p{margin:0; font-size:11.5px; color:#a9b2be; font-family:ui-monospace,monospace; line-height:1.7}
+
+.gauge-card{border:1px solid rgba(255,255,255,.08); border-radius:6px; padding:14px; margin-top:12px; background:rgba(255,255,255,.02); text-align:center}
+.gauge-card h5{margin:0 0 2px; font-size:10.5px; letter-spacing:.16em; color:var(--mut); text-transform:uppercase}
+.gauge-card .num{font-family:var(--serif); font-size:27px; color:var(--brass2); line-height:1.2}
+.gauge-card .lb{font-size:11px; color:var(--mut)}
+.gauge-card svg{display:block; margin:0 auto}
+
+.cer-mini{display:grid; gap:7px; margin-top:12px}
+.cer-row{display:grid; grid-template-columns:34px 1fr 34px; gap:8px; align-items:center; font-size:11px; color:var(--mut)}
+.cer-bar{height:6px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden}
+.cer-bar i{display:block; height:100%; width:0; border-radius:3px; transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.cer-row .v{font-family:ui-monospace,monospace; color:#cfc6b3; text-align:right}
+
+/* ── verdict ─────────────────────────────── */
+.paper-wrap{display:grid; grid-template-columns:1fr 300px; gap:22px; margin-top:24px; align-items:start}
+.paper{
+  background:
+    radial-gradient(700px 300px at 20% 0%, rgba(255,255,255,.6), transparent 60%),
+    linear-gradient(180deg,#f7f0e2,#e9dcc4);
+  color:#241b10; border-radius:3px; padding:44px 46px 38px; position:relative;
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.22);
+}
+.paper::before{content:""; position:absolute; inset:11px; border:1px solid rgba(86,64,30,.22); pointer-events:none}
+.paper .court{text-align:center; font-family:var(--serif); letter-spacing:.34em; font-size:11px; color:#7a6538; margin-bottom:16px}
+.paper h2{font-family:var(--serif); font-size:30px; text-align:center; margin:0 0 6px; letter-spacing:.06em; color:#1f1709}
+.paper .cn{text-align:center; font-family:ui-monospace,monospace; font-size:11px; color:#7d6a45; letter-spacing:.1em; margin-bottom:22px}
+.seal{
+  position:absolute; right:44px; top:96px; width:104px; height:104px; border-radius:50%;
+  display:grid; place-items:center; transform:rotate(-13deg); opacity:.94;
+  background:radial-gradient(circle at 34% 28%, #c33f48, #8b222b 62%, #6d1a22);
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.6), 0 0 0 3px rgba(109,26,34,.25) inset, 0 0 0 6px rgba(255,255,255,.06);
+  animation:stamp .8s cubic-bezier(.2,1.5,.4,1) both .35s;
+}
+@keyframes stamp{0%{transform:rotate(-13deg) scale(2.2); opacity:0} 60%{opacity:1} 100%{transform:rotate(-13deg) scale(1); opacity:.94}}
+.seal span{font-family:var(--serif); font-size:17px; color:#ffe7e2; letter-spacing:.14em; line-height:1.15; text-align:center; font-weight:600}
+.seal small{display:block; font-size:8px; letter-spacing:.28em; color:#f2b9b4; margin-top:3px}
+.vline{display:flex; gap:14px; align-items:baseline; margin:16px 0 0; font-size:13.5px; line-height:1.85; color:#2c2213}
+.vline .k{flex:0 0 96px; font-size:11px; letter-spacing:.1em; color:#7a6538; padding-top:3px}
+.paper h3{font-family:var(--serif); font-size:14px; letter-spacing:.14em; margin:26px 0 8px; color:#4a3819; border-bottom:1px solid rgba(86,64,30,.22); padding-bottom:6px}
+.paper ul{margin:0; padding-left:18px; font-size:13px; line-height:1.85; color:#2c2213}
+.paper ul li{margin-bottom:5px}
+.paper .q{background:rgba(122,101,56,.12); padding:0 3px; border-radius:2px}
+.paper .strike{color:#8a5a5a; text-decoration:line-through}
+.vfoot{display:flex; justify-content:space-between; align-items:flex-end; margin-top:30px; padding-top:14px; border-top:1px solid rgba(86,64,30,.24); font-size:11px; color:#7a6538}
+.sign{font-family:var(--serif); font-size:15px; color:#33270f; border-bottom:1px solid rgba(86,64,30,.4); padding:0 26px 3px 6px}
+
+.side-card{border:1px solid rgba(255,255,255,.08); border-radius:6px; padding:15px; background:rgba(255,255,255,.025); margin-bottom:12px}
+.side-card h4{margin:0 0 9px; font-size:11px; letter-spacing:.18em; color:var(--brass); text-transform:uppercase}
+.kv{display:flex; justify-content:space-between; font-size:12.5px; padding:5px 0; border-bottom:1px dashed rgba(255,255,255,.07)}
+.kv:last-child{border-bottom:0}
+.kv b{font-family:ui-monospace,monospace; color:#e2d6bd; font-weight:500}
+.task{font-size:12.5px; color:#c3cbd5; padding-left:14px; position:relative; line-height:1.7; margin-bottom:9px}
+.task::before{content:"→"; position:absolute; left:0; color:var(--brass)}
+.copy-ok{color:var(--teal2); font-size:11.5px; margin-left:6px; opacity:0; transition:.3s}
+.copy-ok.on{opacity:1}
+
+/* ── teacher ─────────────────────────────── */
+.tgrid{display:grid; grid-template-columns:1.15fr .85fr; gap:20px; margin-top:22px; align-items:start}
+.panel{border:1px solid rgba(255,255,255,.08); border-radius:6px; background:rgba(255,255,255,.025); padding:17px}
+.panel h3{margin:0 0 3px; font-family:var(--serif); font-size:16px; color:#f0e6d2}
+.panel .sub{font-size:11.5px; color:var(--mut); margin:0 0 14px}
+table.tbl{width:100%; border-collapse:collapse; font-size:12.5px}
+table.tbl th{text-align:left; font-weight:500; font-size:10.5px; letter-spacing:.1em; color:var(--mut); border-bottom:1px solid rgba(255,255,255,.12); padding:0 8px 7px}
+table.tbl td{padding:9px 8px; border-bottom:1px solid rgba(255,255,255,.05); color:#cfd6df; vertical-align:middle}
+table.tbl tr:hover td{background:rgba(201,164,92,.05)}
+.pill{font-size:10.5px; padding:2px 7px; border-radius:2px; letter-spacing:.06em}
+.pill.ok{background:rgba(63,139,132,.2); color:#8fd6cd}
+.pill.mid{background:rgba(201,164,92,.18); color:var(--brass2)}
+.pill.bad{background:rgba(163,50,59,.22); color:#eaa6ab}
+.splitbar{width:64px; height:5px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; display:inline-block; vertical-align:middle}
+.splitbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--brass2),var(--crim2))}
+.appr{appearance:none; width:34px;height:18px;border-radius:10px;background:rgba(255,255,255,.14); position:relative; cursor:pointer; border:0}
+.appr::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#8e99a6; transition:.2s}
+.appr:checked{background:rgba(63,139,132,.5)}
+.appr:checked::after{left:18px;background:var(--teal2)}
+.heat{display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-top:6px}
+.hcell{aspect-ratio:1; border-radius:3px; display:grid; place-items:center; font-size:10.5px; font-family:ui-monospace,monospace; color:#0d1117; font-weight:700}
+.heat-legend{display:flex; align-items:center; gap:8px; font-size:10.5px; color:var(--mut); margin-top:10px}
+.heat-legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.mis-list{margin-top:14px; display:grid; gap:6px}
+.mis{display:flex; align-items:center; gap:9px; font-size:12px; color:#c3cbd5}
+.mis .n{font-family:ui-monospace,monospace; color:var(--brass2); min-width:22px; text-align:right}
+.mis .b{height:6px; border-radius:3px; background:rgba(201,164,92,.55)}
+
+/* ── cards (analog) ──────────────────────── */
+.cards-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px}
+.rcard{background:linear-gradient(180deg,#f7f0e2,#e8dbc2); color:#241b10; border-radius:4px; padding:20px 22px; min-height:250px; position:relative; box-shadow:0 20px 40px -30px #000}
+.rcard .rh{display:flex; gap:12px; align-items:center; border-bottom:1px solid rgba(86,64,30,.25); padding-bottom:10px}
+.rcard .rh .medal{background:radial-gradient(circle at 35% 25%,#e9dcc4,#cdbb98)}
+.rcard h4{margin:0; font-family:var(--serif); font-size:17px; color:#241b10}
+.rcard .rh small{display:block; font-size:10.5px; color:#7a6538; letter-spacing:.08em; font-family:var(--sans)}
+.rcard .lens{font-size:11px; color:#7a6538; margin:10px 0 6px; letter-spacing:.1em}
+.rcard ol{margin:0; padding-left:17px; font-size:12.5px; line-height:1.8; color:#2c2213}
+.rcard .tip{margin-top:10px; font-size:11px; color:#6d5a34; border-top:1px dashed rgba(86,64,30,.3); padding-top:8px}
+
+.foot{margin-top:46px; padding-top:14px; border-top:1px solid rgba(255,255,255,.07); display:flex; justify-content:space-between; font-size:11px; color:var(--mut2); gap:16px; flex-wrap:wrap}
+
+@media print{
+  body{background:#fff}
+  .bar,.foot,.tabs,.btn{display:none!important}
+  .view{display:none!important}
+  .view.on{display:block!important}
+  .cards-grid{grid-template-columns:1fr 1fr}
+  .rcard{box-shadow:none; border:1px solid #b9a377; break-inside:avoid}
+}
+@media (max-width:1000px){
+  .hero,.court-body,.paper-wrap,.tgrid{grid-template-columns:1fr}
+  .bench{grid-template-columns:1fr 1fr}
+  .hero-l h2{font-size:34px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="p-newton" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#161d27"/>
+    <path d="M14 100c2-16 16-24 36-24s34 8 36 24z" fill="#2b3547"/>
+    <path d="M22 54c0-17 12-29 28-29s28 12 28 29c0 4-1 7-2 9H24c-1-2-2-5-2-9z" fill="#cbb98d"/>
+    <ellipse cx="50" cy="51" rx="12.5" ry="15.5" fill="#e6d6ae"/>
+    <ellipse cx="28" cy="60" rx="11" ry="16" fill="#d9c79c"/>
+    <ellipse cx="72" cy="60" rx="11" ry="16" fill="#d9c79c"/>
+    <ellipse cx="28" cy="60" rx="6" ry="9" fill="#c2ad80" opacity=".55"/>
+    <ellipse cx="72" cy="60" rx="6" ry="9" fill="#c2ad80" opacity=".55"/>
+    <circle cx="45" cy="50" r="1.6" fill="#4a3a1e"/><circle cx="55" cy="50" r="1.6" fill="#4a3a1e"/>
+    <path d="M46 59q4 3 8 0" stroke="#8a7042" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M41 100l9-14 9 14z" fill="#efe3c6"/>
+  </symbol>
+  <symbol id="p-curie" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#131b1e"/>
+    <path d="M14 100c2-16 16-24 36-24s34 8 36 24z" fill="#24403c"/>
+    <path d="M41 76l9 16 9-16z" fill="#e8e2d2"/>
+    <path d="M33 50c0-14 8-23 17-23s17 9 17 23c0 3-1 6-1 8H34c0-2-1-5-1-8z" fill="#3b3230"/>
+    <ellipse cx="50" cy="52" rx="12" ry="15" fill="#e8d8b0"/>
+    <path d="M32 46c2-11 9-17 18-17s16 6 18 17c-4-5-10-7-18-7s-14 2-18 7z" fill="#3b3230"/>
+    <circle cx="50" cy="25" r="7" fill="#3b3230"/>
+    <circle cx="45" cy="51" r="1.5" fill="#4a3a1e"/><circle cx="55" cy="51" r="1.5" fill="#4a3a1e"/>
+    <path d="M46 60q4 2.5 8 0" stroke="#8a7042" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="p-einstein" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#191820"/>
+    <path d="M14 100c2-16 16-24 36-24s34 8 36 24z" fill="#3a2f3a"/>
+    <path d="M30 48l-6-14 10 7 2-13 8 10 4-13 6 12 8-10 2 13 10-6-5 14c-2 4-4 6-6 7H35c-2-1-4-3-5-7z" fill="#cfc4ae"/>
+    <ellipse cx="50" cy="55" rx="13" ry="15.5" fill="#e8d8b0"/>
+    <path d="M37 44c4-6 9-9 13-9s9 3 13 9c-4-3-8-4-13-4s-9 1-13 4z" fill="#cfc4ae"/>
+    <circle cx="45" cy="54" r="1.6" fill="#4a3a1e"/><circle cx="55" cy="54" r="1.6" fill="#4a3a1e"/>
+    <path d="M42 62q8 5 16 0" stroke="#b8b2a0" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M47 66q3 2 6 0" stroke="#8a7042" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="p-aristotle" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#1a1913"/>
+    <path d="M14 100c2-16 16-24 36-24s34 8 36 24z" fill="#4a3f2c"/>
+    <path d="M31 47c0-13 8-21 19-21s19 8 19 21c0 3-1 6-2 8H33c-1-2-2-5-2-8z" fill="#cdc3ab"/>
+    <ellipse cx="50" cy="53" rx="12.5" ry="15" fill="#e8d8b0"/>
+    <path d="M36 58c1 8 6 14 14 14s13-6 14-14c-2 6-7 9-14 9s-12-3-14-9z" fill="#cdc3ab"/>
+    <path d="M40 68c2 8 5 12 10 12s8-4 10-12c-3 4-6 6-10 6s-7-2-10-6z" fill="#e2d6b8"/>
+    <circle cx="45" cy="52" r="1.6" fill="#4a3a1e"/><circle cx="55" cy="52" r="1.6" fill="#4a3a1e"/>
+    <path d="M33 40c6-6 11-8 17-8s11 2 17 8" stroke="#8f8a5e" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M33 40l-4-5M67 40l4-5" stroke="#8f8a5e" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <div class="emblem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v16"/><path d="M7 21h10"/><path d="M4 8h16"/>
+          <path d="M4 8l-2.5 5.5A3 3 0 0 0 6.5 13.5z"/><path d="M20 8l2.5 5.5A3 3 0 0 1 17.5 13.5z"/>
+          <circle cx="12" cy="3" r="1"/>
+        </svg>
+      </div>
+      <div>
+        <h1>과학 법정</h1>
+        <p>Scientific Court of Appeal</p>
+      </div>
+    </div>
+    <div class="case-no">사건번호 2027-과학-003</div>
+  </div>
+  <div style="max-width:1188px;margin:0 auto">
+    <div class="tabs">
+      <button class="tab on" data-view="desk"><span class="k">01</span>증언대</button>
+      <button class="tab" data-view="court"><span class="k">02</span>법정 · 반대신문</button>
+      <button class="tab" data-view="verdict"><span class="k">03</span>평결문</button>
+      <button class="tab" data-view="teacher"><span class="k">04</span>교사실 · 판사</button>
+      <button class="tab" data-view="cards"><span class="k">05</span>아날로그 역할카드</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- ══════════════ 01 증언대 ══════════════ -->
+<section id="v-desk" class="view on">
+  <div class="hero">
+    <div class="hero-l">
+      <span class="stamp">중학교 과학 · 탐구 보고서 CER 평가</span>
+      <h2>보고서가 <span>증언대</span>에<br>서는 순간</h2>
+      <p>학생이 쓴 결론은 채점 대상이 아니라 <b>증언</b>이 됩니다. 시대도 잣대도 다른 과학자 네 명이 배심원석에 앉아, 서로 다른 언어로 반대신문을 겁니다.</p>
+      <p>마지막 한 표는 학생의 오개념을 대신 변호하는 아리스토텔레스입니다. 그를 논파하지 못하면 승소할 수 없습니다.</p>
+      <div class="quote">"근거가 부족해요" 대신 "퀴리 배심원의 대조군 질문에 답하지 못해 각하" — 무엇을 고쳐야 하는지가 문장으로 남습니다.</div>
+    </div>
+    <div class="jury-l">
+      <div class="eyebrow" style="margin:6px 0 10px">배심원석 · The Bench</div>
+      <div class="jury-preview" id="juryPreview"></div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div style="display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start">
+    <div>
+      <div class="eyebrow" style="margin-top:0">사건 선택 · 오늘의 증언</div>
+      <div class="case-grid" id="caseGrid"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="chip" id="chipCustom" style="cursor:pointer">✎ 직접 입력 (다른 단원·다른 보고서)</button>
+        <span class="chip">학생 이름 대신 <b>증인 07</b>로 식별</span>
+      </div>
+      <div class="notice">
+        이 화면은 공모전 제출용 <b>체험 프로토타입</b>입니다. 실제 서비스에서는 AI가 보고서 문장을 단위로 분석해 배심원 발화를 생성하지만,
+        여기서는 같은 구조를 <b>규칙 기반 시뮬레이션</b>으로 재현했습니다. 학생 개인정보(이름·얼굴·성적)는 저장하지 않습니다.
+      </div>
+    </div>
+
+    <div class="desk-panel">
+      <h3>증언 기록 · Witness Statement</h3>
+      <p class="sub">탐구 보고서의 주장–근거–추론을 그대로 붙여넣으세요. 문장이 그대로 심문의 인용구가 됩니다.</p>
+      <textarea id="reportText" spellcheck="false"></textarea>
+      <div class="counter">
+        <span id="charCount">0자</span>
+        <span id="caseHint">사건을 고르면 예시 보고서가 채워집니다</span>
+      </div>
+      <div class="desk-actions">
+        <button class="btn" id="btnConvene">배심원 소집 →</button>
+        <span class="small">배심원 4인 · 반대신문 2라운드 · 평결 1회</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>과학 법정 · 위대한 과학자 AI 배심원단</span>
+    <span>아이스크림 중·고등학교 선생님 아이디어 공모전 출품작 · 계정 없이 이용 가능</span>
+  </div>
+</section>
+
+<!-- ══════════════ 02 법정 ══════════════ -->
+<section id="v-court" class="view">
+  <div class="court-head">
+    <div class="ttl">
+      <div class="meta" style="margin-bottom:6px">
+        <span class="badge live" id="liveBadge">● 개정</span>
+        <span id="courtTag">중2 · 힘과 운동</span>
+        <span>·</span>
+        <span>증인 07 (모둠 3)</span>
+      </div>
+      <h2 id="courtTitle">무거운 공이 먼저 떨어진다</h2>
+      <div class="meta">배심원 4인 · 교사는 판사로서 평결을 승인합니다 · 오개념을 대신 변호하는 배심원 1인 포함</div>
+    </div>
+    <div style="text-align:right">
+      <div class="rounds" id="roundDots">
+        <div class="rd on">1</div><div class="rd">2</div><div class="rd">3</div>
+      </div>
+      <div class="small" style="margin-top:6px">반대신문 라운드</div>
+    </div>
+  </div>
+
+  <div class="bench" id="bench"></div>
+
+  <div class="court-body">
+    <div>
+      <div class="eyebrow" style="margin:0 0 8px">심문 기록 · Transcript</div>
+      <div class="transcript" id="transcript"></div>
+    </div>
+
+    <div>
+      <div class="composer" id="composer">
+        <h4>증인의 반박 · Rebuttal</h4>
+        <p id="composerHint">배심원의 질문에 <b>근거를 붙여</b> 답하세요. 질문을 되풀이하면 점수는 오르지 않습니다.</p>
+        <textarea id="rebuttal" placeholder="예: 대조군을 두지 않았습니다. 같은 크기의 종이를 뭉쳐 공기저항을 같게 만든 뒤 5회 반복해 시간을 재겠습니다."></textarea>
+        <div class="btns">
+          <button class="btn sm" id="btnRebuttal" disabled>반박 제출</button>
+          <button class="btn sm ghost" id="btnEvidence">증거 제출</button>
+          <button class="btn sm ghost" id="btnVerdict" style="display:none">평결 선고 →</button>
+        </div>
+        <div class="evidence" id="evidenceBox" style="display:none">
+          <b>제출된 증거 · EXHIBIT</b>
+          <p id="evidenceText"></p>
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <h5>배심원 분열 지수</h5>
+        <svg width="150" height="84" viewBox="0 0 150 84">
+          <path d="M14 74a61 61 0 0 1 122 0" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10" stroke-linecap="round"/>
+          <path id="gaugeArc" d="M14 74a61 61 0 0 1 122 0" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="191.6" stroke-dashoffset="191.6" style="transition:stroke-dashoffset 1s ease"/>
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#64b3aa"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#cf5a63"/>
+          </linearGradient></defs>
+          <text id="gaugeTxt" x="75" y="70" text-anchor="middle" fill="#e2d6bd" font-size="21" font-family="Georgia,serif">0.00</text>
+        </svg>
+        <div class="num" style="display:none">0</div>
+        <div class="lb" id="gaugeLabel">아직 판단이 없습니다</div>
+      </div>
+
+      <div class="cer-mini" id="cerMini"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 03 평결문 ══════════════ -->
+<section id="v-verdict" class="view">
+  <div class="eyebrow">평결문 · The Verdict</div>
+  <div class="paper-wrap">
+    <div class="paper" id="paper">
+      <div class="court">대 한 과 학 법 정 · 제 3 호 법정</div>
+      <h2 id="vTitle">평 결 문</h2>
+      <div class="cn" id="vCaseNo">사건 2027-과학-003 · 증인 07</div>
+      <div class="seal"><div><span id="vSeal">일부 인용</span><small>VERDICT</small></div></div>
+
+      <div class="vline"><div class="k">사 건</div><div id="vSubject">무거운 공이 먼저 떨어진다 — 자유낙하 탐구 보고서</div></div>
+      <div class="vline"><div class="k">주 심 배심원</div><div>아이작 뉴턴 · 마리 퀴리 · 알베르트 아인슈타인 · 아리스토텔레스</div></div>
+      <div class="vline"><div class="k">평 결 요 지</div><div id="vSummary">—</div></div>
+
+      <h3>인용된 근거 (Citation)</h3>
+      <ul id="vCite"></ul>
+
+      <h3>기각된 근거 (Rejection)</h3>
+      <ul id="vReject"></ul>
+
+      <h3>배심원 소견</h3>
+      <ul id="vNotes"></ul>
+
+      <h3>재심 과제 (재판부 지시)</h3>
+      <ul id="vTasks"></ul>
+
+      <div class="vfoot">
+        <div>
+          <div style="font-size:10px;letter-spacing:.14em;color:#8a7346">C·E·R 종합</div>
+          <div style="font-family:var(--serif);font-size:19px;color:#2c2213" id="vScore">11.0 / 15</div>
+          <div style="font-size:10.5px;color:#7a6538" id="vRubric">주장 3.5 · 근거 3.5 · 추론 4.0</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:10px;letter-spacing:.14em;color:#8a7346">판사 · 교사 승인</div>
+          <div class="sign" id="vJudge">교사 미승인 (초안)</div>
+          <div style="font-size:10px;margin-top:4px">AI는 배심원, 판사는 교사</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="side-card">
+        <h4>이번 평결</h4>
+        <div class="kv"><span>평결 유형</span><b id="sVerdict">—</b></div>
+        <div class="kv"><span>분열 지수</span><b id="sSplit">0.00</b></div>
+        <div class="kv"><span>찬성 · 반대</span><b id="sVote">0 : 0</b></div>
+        <div class="kv"><span>재심 가능</span><b>가능 (1회)</b></div>
+      </div>
+      <div class="side-card">
+        <h4>배심원별 판단</h4>
+        <div id="sJurors"></div>
+      </div>
+      <div class="side-card">
+        <h4>판례 참조</h4>
+        <div class="small" id="sPrecedent" style="line-height:1.7">—</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" id="btnAppeal">재심 신청</button>
+        <button class="btn sm ghost" id="btnCopy">평결문 복사</button>
+        <span class="copy-ok" id="copyOk">복사됨</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>평결은 점수가 아니라 문장입니다 · 기각된 근거가 다음 학습의 좌표가 됩니다</span>
+    <span>교사 승인 전에는 성적에 반영되지 않습니다</span>
+  </div>
+</section>
+
+<!-- ══════════════ 04 교사실 ══════════════ -->
+<section id="v-teacher" class="view">
+  <div class="eyebrow">교사실 · The Judge's Chamber</div>
+  <h2 class="h2">150편의 보고서가 <em>한 화면</em>에</h2>
+  <p class="lead">평결 초안과 CER 진단이 모입니다. 교사는 승인만 하면 되고, 분열 지수가 높은 사건은 그날의 토론 교재가 됩니다.</p>
+
+  <div class="tgrid">
+    <div class="panel">
+      <h3>학급 평결 현황 · 2학년 3반</h3>
+      <p class="sub">승인 전 초안입니다. 스위치를 켜면 성적에 반영됩니다. (시연용 샘플 데이터)</p>
+      <table class="tbl">
+        <thead><tr><th>증인</th><th>사건</th><th style="text-align:center">C·E·R</th><th>평결</th><th>분열</th><th style="text-align:center">승인</th></tr></thead>
+        <tbody id="tBody"></tbody>
+      </table>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm ghost">루브릭 점수 내보내기</button>
+        <button class="btn sm ghost">평결문 일괄 발송</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h3>오개념 히트맵</h3>
+        <p class="sub">이번 단원에서 배심원이 실제로 기각한 이유의 분포 (명)</p>
+        <div class="heat" id="heatGrid"></div>
+        <div class="heat-legend">
+          <span>0</span><i style="background:rgba(201,164,92,.12)"></i><i style="background:rgba(201,164,92,.35)"></i><i style="background:rgba(201,164,92,.6)"></i><i style="background:rgba(201,164,92,.9)"></i><span>많음</span>
+        </div>
+        <div class="mis-list" id="misList"></div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3>다음 차시 설계 제안</h3>
+        <p class="sub">히트맵 상위 2개를 수업 앞부분에 배치</p>
+        <div class="task">'공기저항을 변인으로 세우지 못함' — 깃털·종이·쇠공 낙하 영상으로 10분 토론</div>
+        <div class="task">'한 번의 관찰로 일반화' — 같은 실험을 3회 반복해 평균을 내는 8분 미니 활동</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>원자료는 학급 안에서만 처리 · 얼굴·이름·성적 미수집</span>
+    <span>교사 승인 없는 자동 성적 확정 금지</span>
+  </div>
+</section>
+
+<!-- ══════════════ 05 역할카드 ══════════════ -->
+<section id="v-cards" class="view">
+  <div class="eyebrow">아날로그 모드 · 기기 없이</div>
+  <h2 class="h2">배심원 역할카드 <em>4장</em></h2>
+  <p class="lead">인쇄해서 모둠에 나눠 주면, 태블릿이 없는 교실에서도 같은 반대신문 구조가 돌아갑니다. 카드마다 '무엇을 물을지'와 '어떤 말투로 물을지'가 적혀 있습니다.</p>
+  <div class="cards-grid" id="roleCards"></div>
+  <div class="foot">
+    <span>인쇄: 브라우저 인쇄(Ctrl+P) → A4 2쪽</span>
+    <span>역할카드 · 뉴턴 / 퀴리 / 아인슈타인 / 아리스토텔레스</span>
+  </div>
+</section>
+
+</div>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   과학 법정 · 위대한 과학자 AI 배심원단  (프로토타입 엔진)
+   실제 서비스: AI가 문장 단위로 분석·생성
+   이 파일: 같은 구조를 규칙 기반으로 재현 (계정·네트워크 불필요)
+   ═══════════════════════════════════════════════════════════ */
+
+const JURORS = {
+  newton:   {key:'newton',   sym:'p-newton',   name:'아이작 뉴턴',      era:'1687 · 프린키피아',   lens:'수리적 엄밀성', axis:'R', axisName:'추론·원리', watch:'비례와 예측'},
+  curie:    {key:'curie',    sym:'p-curie',    name:'마리 퀴리',        era:'1903 · 노벨상',       lens:'실험 설계',     axis:'E', axisName:'근거·설계', watch:'대조군과 반복'},
+  einstein: {key:'einstein', sym:'p-einstein', name:'알베르트 아인슈타인', era:'1905 · 특수상대성',  lens:'전제 심문',     axis:'C', axisName:'주장·전제', watch:'당연한 것 의심'},
+  aristotle:{key:'aristotle',sym:'p-aristotle',name:'아리스토텔레스',    era:'BC 350 · 자연학',     lens:'직관 변호',     axis:'R', axisName:'오개념 반박', watch:'일상 경험의 대변'}
+};
+
+const AXIS_KEYS = {
+  newton:   ['비율','비례','수식','계산','질량','가속도','힘의 크기','그래프','숫자','예측','관계','밀도','기울기','평균값','단위'],
+  curie:    ['대조','비교','반복','여러 번','평균','오차','같은 조건','변인','통제','측정','3회','세 번','기록','표준','재현'],
+  einstein: ['가정','전제','만약','진공','공기','극한','사고실험','조건','닫힌','열린','정말','당연','반대 경우','만일'],
+  aristotle:['실험','측정','반례','영상','직접','공기저항','깃털','진공','실제로','데이터','저울','슬로모션','관찰']
+};
+
+const CASES = {
+  fall: {
+    tag:'중2 · 힘과 운동', title:'무거운 공이 먼저 떨어진다', sub:'자유낙하 · 변인 통제',
+    report:`[탐구 질문] 무거운 물체가 가벼운 물체보다 먼저 떨어지는가?
+
+[가설] 무거우면 중력이 더 세게 당기므로 먼저 떨어진다.
+
+[실험] 책상 위 1m 높이에서 쇠공(50g)과 A4 종이(2g)를 동시에 떨어뜨리고, 바닥에 닿는 소리를 듣고 도착 순서를 비교했다. 두 번 해 보았고 두 번 모두 쇠공이 먼저 떨어졌다.
+
+[결론] 따라서 무거운 물체가 먼저 떨어진다. 무게가 클수록 떨어지는 힘이 세지기 때문이다.`,
+    base:{C:3.0,E:2.0,R:1.5},
+    q:{
+      newton:'증인. "무게가 클수록 힘이 세다"고 했습니다. 그렇다면 같은 질량의 쇠공과 종이를 공기 없는 방에서 떨어뜨리면 어느 쪽이 먼저 닿습니까? 그리고 그 시간은 무엇으로 재었습니까?',
+      curie:'쇠공과 종이는 무게만 다르지 않습니다. 모양도, 공기가 미는 면도 다릅니다. 두 물체에서 무게 말고 다른 조건을 같게 만든 기록이 있습니까?',
+      einstein:'바닥에 닿는 소리를 들었다고요. 소리는 공기 속에서 늦게 도착합니다. 그 방의 공기를 모두 빼낸다면, 증인의 결론은 어떻게 됩니까?',
+      aristotle:'이천 년 동안 나는 이 눈으로 보아 왔네. 무거운 쇠공이 깃털보다 먼저 떨어지는 것을. 증인은 이 눈앞의 사실을 무엇으로 반박하겠나?'
+    },
+    evidence:`[증거 A] 같은 크기(10cm×10cm)로 자른 A4 종이 두 장을 준비해, 하나는 펼친 채 두고 하나는 단단히 뭉쳐 공기와 만나는 면을 같게 만들었다. 1m 높이에서 5회 반복하며 스마트폰 슬로모션으로 도착 시간을 측정했다. 평균은 쇠공 0.45초, 뭉친 종이 0.45초, 펼친 종이 1.12초였다.`,
+    issues:[
+      {id:'var', label:'공기저항을 변인으로 세우지 않음 — 종이의 모양·면적이 쇠공과 다름', axis:'E', who:'퀴리', fix:['공기저항','같은 크기','뭉친','면적','모양']},
+      {id:'time', label:'도착 시간을 측정하지 않고 소리로 순서만 비교함', axis:'E', who:'뉴턴', fix:['초','측정','슬로모션','시간을 재','평균']},
+      {id:'once', label:'2회 관찰로 전체를 일반화함', axis:'E', who:'퀴리', fix:['반복','5회','여러 번','평균','재현']},
+      {id:'mech', label:'"무게 = 떨어지는 힘"이라는 오개념 — 질량과 힘을 구분하지 않음', axis:'R', who:'뉴턴', fix:['질량','가속도','힘은 같','비례','중력가속도','9.8']}
+    ],
+    tasks:['공기저항을 같게 만든 조건(뭉친 종이)과 펼친 종이를 함께 비교해 다시 쓰기','5회 이상 반복 측정한 평균과 표준편차를 표로 제시하기','"무게" 대신 "질량"과 "중력가속도"로 문장 다시 쓰기'],
+    precedent:'유사 사건 2026-과학-014 「무거운 것이 먼저 떨어진다」 — 재심 2회 끝에 전면 인용. 재심에서 이긴 근거는 "진공 낙하 영상 + 뭉친 종이 대조"였습니다.',
+    mis:['공기저항 변인 누락','1회 관찰 일반화','무게=힘 혼동']
+  },
+  helmont: {
+    tag:'중2 · 식물과 에너지', title:'식물은 물을 먹고 자란다', sub:'헬몬트 실험 재현 · 대조군',
+    report:`[탐구 질문] 식물의 몸은 무엇으로 만들어지는가?
+
+[가설] 식물은 흙을 먹고 자란다.
+
+[실험] 화분에 마른 흙 90.0kg을 담고 버드나무 2.3kg을 심었다. 5년 동안 물만 주었다. 5년 뒤 나무의 질량은 76.8kg, 흙의 질량은 89.9kg이었다.
+
+[결론] 나무는 74.5kg 늘었는데 흙은 0.1kg밖에 줄지 않았다. 식물은 흙이 아니라 물을 먹고 자란다. 물이 식물의 몸이 되는 것이다.`,
+    base:{C:3.5,E:4.0,R:2.5},
+    q:{
+      newton:'증인은 74.5kg이 늘었다고 했습니다. 그 74.5kg은 어디서 왔습니까? 5년 동안 준 물의 질량을 재 두었습니까?',
+      curie:'물만 준 화분과 물을 주지 않은 화분을 나란히 두었습니까? 대조군이 없는 실험에서 "물 때문"이라고 말할 근거는 무엇입니까?',
+      einstein:'증인은 흙이 0.1kg 줄었다는 데 주목했습니다. 그 0.1kg은 측정 오차일 수도 있습니다. 흙의 질량이 전혀 변하지 않았다면, 증인의 결론은 여전히 물입니까?',
+      aristotle:'나무는 물을 마시지 않네. 뿌리는 흙을 붙들고 있을 뿐이고. 증인이 말하는 "물이 몸이 된다"는 것은 눈으로 확인한 것인가, 짐작인가?'
+    },
+    evidence:`[증거 A] 같은 크기 화분 3개를 준비해 ① 물만 준 화분 ② 물과 공기를 차단한 화분 ③ 물을 주지 않은 화분으로 나누었다. 5년 동안 매달 물의 질량을 기록했고, 나무의 잎을 통해 들어간 공기(이산화탄소)의 양은 밀폐 챔버로 측정했다. 물로 들어간 탄소는 0.2kg, 공기로 들어간 탄소는 33.6kg이었다.`,
+    issues:[
+      {id:'ctrl', label:'대조군이 없음 — 물을 주지 않은 개체와 비교하지 않음', axis:'E', who:'퀴리', fix:['대조','비교','물을 주지','나란히','세 화분']},
+      {id:'water', label:'5년간 준 물의 질량을 측정하지 않아 74.5kg의 출처를 추적하지 못함', axis:'E', who:'뉴턴', fix:['물의 질량','물을 재','질량을 기록','출처','추적']},
+      {id:'co2', label:'공기(이산화탄소)라는 탄소 공급원을 검토하지 않음 — 광합성 누락', axis:'R', who:'아인슈타인', fix:['이산화탄소','공기','광합성','탄소','기체']},
+      {id:'one', label:'개체 1그루의 결과를 식물 전체로 일반화함', axis:'E', who:'퀴리', fix:['여러 그루','반복','개체 수','3개','재현']}
+    ],
+    tasks:['물을 주지 않은 대조군 화분을 함께 두고 다시 기록하기','5년간 준 물의 총 질량을 재어 74.5kg과 비교하기','"물 + 공기(이산화탄소)"로 결론 문장 고쳐 쓰기 — 광합성 식과 연결'],
+    precedent:'유사 사건 2026-과학-031 「헬몬트의 버드나무」 — 일부 인용. 대조군을 세운 재심에서 전면 인용으로 변경된 사례입니다.',
+    mis:['대조군 없음','광합성 기체 누락','개체 일반화']
+  },
+  buoy: {
+    tag:'중1 · 물질의 구성', title:'같은 부피라면 가벼운 것이 뜬다', sub:'밀도 · 변인 통제',
+    report:`[탐구 질문] 같은 부피의 물체가 물에 뜨는 까닭은 무엇인가?
+
+[가설] 부피가 같다면 가벼운 물체가 뜬다.
+
+[실험] 같은 부피 100mL로 자른 나무(70g), 알루미늄(270g), 물(100g)을 준비했다. 각각을 500mL 비커의 물에 넣고 뜨거나 가라앉는 것을 3회씩 확인했다.
+
+[결과] 나무 70g은 3회 모두 떴고, 알루미늄 270g은 3회 모두 가라앉았다.
+
+[결론] 부피를 100mL로 같게 했을 때 질량이 작은 물체는 뜨고 큰 물체는 가라앉았다. 부피가 같으므로 차이는 질량에서 왔다. 즉 1mL당 질량(밀도)이 물보다 작으면 뜬다.`,
+    base:{C:4.5,E:4.5,R:4.0},
+    q:{
+      newton:'"부피가 같으므로 차이는 질량에서 왔다"고 했습니다. 부피가 다른 두 물체에서도 같은 결론이 성립한다는 것을 어떻게 보여 주겠습니까? 비율로 말해 보시오.',
+      curie:'세 번 반복한 기록이 좋습니다. 다만 70g과 270g 사이라면, 물의 밀도 1g/mL 근처에서 뜨고 가라앉는 경계를 확인한 측정이 있습니까?',
+      einstein:'이 실험을 물이 아니라 소금물에서 한다면, 증인의 결론 "물보다 작으면 뜬다"는 무엇으로 바뀝니까?',
+      aristotle:'나무가 뜨는 것을 보고 사람들은 "가볍기 때문"이라고 하네. 증인의 설명은 그 직관과 무엇이 다른가? 내게는 같은 말로 들리는데.'
+    },
+    evidence:`[증거 B] 같은 부피 100mL로 자른 나무(70g)·플라스틱(92g)·알루미늄(270g)을 3회씩 물에 넣고, 물의 밀도를 1.00g/mL로 두어 1mL당 질량을 계산했다. 92g 플라스틱은 3회 중 2회 뜨고 1회 가라앉았다. 소금물(1.10g/mL)에서는 세 물체 모두 뜨는 횟수가 늘었다.`,
+    issues:[
+      {id:'edge', label:'물의 밀도 근처(경계값) 측정이 없어 "작으면 뜬다"의 경계를 확인하지 못함', axis:'E', who:'퀴리', fix:['경계','1.00','근처','플라스틱','92']},
+      {id:'ratio', label:'부피가 다른 물체에 적용되는 비례(밀도) 논리를 명시하지 않음', axis:'R', who:'뉴턴', fix:['비율','밀도','g/mL','1mL당','비례']},
+      {id:'medium', label:'액체가 바뀌었을 때(소금물 등) 결론이 어떻게 달라지는지 검토하지 않음', axis:'C', who:'아인슈타인', fix:['소금물','액체','용액','밀도가 다른']}
+    ],
+    tasks:['물의 밀도 근처 값을 가진 물체(플라스틱 92g)로 경계 실험 추가하기','밀도를 g/mL로 통일해 표로 정리하고, 부피가 다른 물체에도 적용해 보기','소금물에서 같은 실험을 해 "물보다" 대신 "액체의 밀도보다"로 결론 수정하기'],
+    precedent:'유사 사건 2026-과학-052 「가벼우면 뜬다」 — 전면 인용. 밀도를 비율로 서술한 문장이 결정적 근거로 인용되었습니다.',
+    mis:['경계값 미측정','밀도=무게 혼동']
+  },
+  mass: {
+    tag:'중3 · 화학 반응', title:'탄산음료를 흔들면 질량이 줄어든다?', sub:'질량 보존 · 열린계',
+    report:`[탐구 질문] 화학 반응이 일어나면 물질의 질량은 변하는가?
+
+[가설] 기체가 생기면 질량이 줄어든다.
+
+[실험] 뚜껑을 연 탄산음료 250mL를 전자저울에 올려 질량을 쟀다. 흔든 뒤 10분 동안 기다리며 30초마다 질량을 기록했다.
+
+[결과] 처음 260.4g에서 10분 뒤 258.9g으로 1.5g 줄었다.
+
+[결론] 흔들면 기체가 빠져나가면서 질량이 줄어든다. 화학 반응이 일어나면 질량이 감소한다.`,
+    base:{C:2.8,E:3.5,R:2.0},
+    q:{
+      newton:'1.5g이 줄었습니다. 그 1.5g은 사라진 것입니까, 다른 곳으로 간 것입니까? 사라진 질량을 추적한 기록이 있습니까?',
+      curie:'뚜껑을 연 용기와 닫은 용기를 함께 두었습니까? 열린 용기에서 잰 질량 변화로 "반응"을 말하려면 무엇이 더 필요한지 아십니까?',
+      einstein:'"화학 반응이 일어나면 질량이 감소한다"고 했습니다. 뚜껑을 닫은 병에서 같은 실험을 하면 저울은 무엇을 보여 줄까요? 증인의 결론이 참이라면 그때도 줄어야 하지 않겠습니까?',
+      aristotle:'눈으로 보게. 거품이 올라와 사라지지 않던가. 사라진 것이 없다면 저울은 왜 줄었나? 증인은 어느 쪽을 믿겠나, 눈인가 저울인가?'
+    },
+    evidence:`[증거 A] 같은 탄산음료 두 병을 준비해 하나는 뚜껑을 닫은 채, 하나는 연 채로 10분간 30초마다 질량을 쟀다. 닫은 병은 260.4g에서 260.4g으로 변화가 없었고, 연 병만 1.5g 줄었다. 빠져나간 기체를 풍선에 모아 무게를 재니 1.4g이었다.`,
+    issues:[
+      {id:'open', label:'열린계에서 측정해 질량 보존을 검증하지 못함 — 빠져나간 기체를 추적하지 않음', axis:'E', who:'뉴턴', fix:['닫힌','밀폐','풍선','기체를 모','추적','열린']},
+      {id:'ctrl', label:'닫은 용기 대조 실험이 없음', axis:'E', who:'퀴리', fix:['대조','닫은 병','두 병','비교']},
+      {id:'chem', label:'용해된 기체가 빠져나간 것을 "화학 반응"으로 단정 — 반응과 상태 변화를 구분하지 않음', axis:'R', who:'아인슈타인', fix:['용해','상태 변화','반응이 아니','물리','기체가 빠져']}
+    ],
+    tasks:['뚜껑을 닫은 병을 대조군으로 세우고 같은 조건에서 10분간 측정하기','빠져나간 기체를 풍선에 모아 질량을 재고, 260.4g = 258.9g + 1.4g인지 확인하기','"화학 반응"과 "기체의 용해·방출"을 구분해 결론 다시 쓰기'],
+    precedent:'유사 사건 2027-과학-006 「사라진 1.5g」 — 각하 후 재심에서 전면 인용. 닫힌 용기 대조가 결정적이었습니다.',
+    mis:['질량보존(열린계)','반응=상태변화 혼동']
+  }
+};
+
+const state = {
+  caseKey:'fall', scores:{C:0,E:0,R:0}, base:{C:0,E:0,R:0}, round:1,
+  rebuttals:[], evidence:false, votes:{}, verdict:'', split:0, ruled:false
+};
+
+/* ── 공통 렌더 ───────────────────────────── */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const medal = (sym, cls='medal') => `<div class="${cls}"><svg><use href="#${sym}"/></svg></div>`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const r1=v=>Math.round(v*10)/10;
+
+function renderJuryPreview(){
+  $('#juryPreview').innerHTML = Object.values(JURORS).map(j=>`
+    <div class="jp">
+      ${medal(j.sym)}
+      <div class="who"><b>${j.name}</b><small>${j.era} · ${j.lens}</small></div>
+    </div>`).join('');
+}
+
+function renderCases(){
+  $('#caseGrid').innerHTML = Object.entries(CASES).map(([k,c])=>`
+    <button class="case${k===state.caseKey?' on':''}" data-case="${k}">
+      <span class="tag">${c.tag}</span>
+      <b>${c.title}</b>
+      <small>${c.sub}</small>
+    </button>`).join('');
+  $$('.case').forEach(el=>el.onclick=()=>selectCase(el.dataset.case));
+}
+
+function selectCase(k){
+  state.caseKey = k;
+  const c = CASES[k];
+  $('#reportText').value = c.report;
+  $('#caseHint').textContent = `${c.tag} 예시 보고서`;
+  $('#charCount').textContent = c.report.length + '자';
+  renderCases();
+}
+
+/* ── 법정 ────────────────────────────────── */
+function renderBench(){
+  $('#bench').innerHTML = Object.values(JURORS).map(j=>`
+    <div class="jcard" id="jc-${j.key}">
+      <div class="top">${medal(j.sym)}<div><b>${j.name}</b><small>${j.era}</small></div></div>
+      <span class="axis">${j.axis} · ${j.axisName}</span>
+      <div class="stat"><i class="dot"></i><span>질문 대기</span></div>
+    </div>`).join('');
+}
+function setStat(key, cls, txt){
+  const c = $('#jc-'+key); if(!c) return;
+  c.classList.remove('active','ack'); if(cls) c.classList.add(cls);
+  const d = c.querySelector('.dot'); d.className='dot '+(cls==='active'?'q':cls==='ack'?'a':'');
+  c.querySelector('.stat span').textContent = txt;
+}
+
+let lineCount = 0;
+function line(html){
+  const t = $('#transcript');
+  const el = document.createElement('div');
+  el.className = 'rise-line';
+  el.innerHTML = html;
+  el.style.animation = `rise .45s cubic-bezier(.2,.7,.3,1) both ${Math.min(lineCount*0.16,1.1)}s`;
+  t.appendChild(el); lineCount++;
+  t.scrollTop = t.scrollHeight;
+  return el;
+}
+function sayJuror(key, text){
+  const j = JURORS[key];
+  return line(`<div class="tr">${medal(j.sym)}<div><div class="nm">${j.name}<span>${j.axis} · ${j.axisName}</span></div><div class="tx">${text}</div></div></div>`);
+}
+function sayMe(text){
+  return line(`<div class="tr me"><div class="medal" style="display:grid;place-items:center;font-family:var(--serif);font-size:12px;color:#c9a45c">07</div><div><div class="nm">증인 07 <span>STUDENT</span></div><div class="tx">${text}</div></div></div>`);
+}
+function saySys(text){
+  return line(`<div class="tr sys">${text}</div>`);
+}
+
+function renderCer(){
+  const s = state.scores;
+  const rows = [['C','주장','#c9a45c'],['E','근거','#64b3aa'],['R','추론','#cf5a63']];
+  $('#cerMini').innerHTML = rows.map(([k,n,c])=>`
+    <div class="cer-row"><span>${k}</span><div class="cer-bar"><i style="background:${c};width:${(s[k]/5*100).toFixed(0)}%"></i></div><span class="v">${r1(s[k])}</span></div>`).join('');
+}
+
+function renderGauge(){
+  const split = state.split, t = Object.values(state.votes).filter(Boolean).length;
+  const arc = $('#gaugeArc');
+  if(!Object.keys(state.votes).length){ arc.style.strokeDashoffset = 191.6; $('#gaugeTxt').textContent='0.00'; $('#gaugeLabel').textContent='아직 판단이 없습니다'; return; }
+  arc.style.strokeDashoffset = 191.6 - 191.6*split;
+  $('#gaugeTxt').textContent = split.toFixed(2);
+  $('#gaugeLabel').textContent = split < .25 ? '만장일치에 가까움 · 논증이 분명함'
+    : split < .75 ? '한쪽으로 기운 판단 · 근거가 일부 축에 몰려 있음'
+    : '배심원이 갈렸습니다 · 이 사건은 토론 교재';
+}
+
+/* ── 소집 ────────────────────────────────── */
+function convene(){
+  const text = $('#reportText').value.trim();
+  if(text.length < 30){ alert('보고서를 조금 더 채워 주세요 (30자 이상)'); return; }
+  const c = CASES[state.caseKey];
+  state.scores = {...c.base}; state.gain={C:0,E:0,R:0};
+  state.round = 1; state.rebuttals=[]; state.evidence=false; state.votes={}; state.split=0; state.ruled=false;
+  lineCount = 0;
+  $('#transcript').innerHTML = '';
+  $('#rebuttal').value=''; $('#rebuttal').disabled=false;
+  $('#btnRebuttal').disabled = true; $('#btnRebuttal').style.display='';
+  $('#btnVerdict').style.display='none';
+  $('#evidenceBox').style.display='none';
+  $('#composerHint').innerHTML = '배심원의 질문에 <b>근거를 붙여</b> 답하세요. 질문을 되풀이하면 점수는 오르지 않습니다.';
+  $('#courtTitle').textContent = c.title;
+  $('#courtTag').textContent = c.tag;
+  $('#roundDots').innerHTML = '<div class="rd on">1</div><div class="rd">2</div><div class="rd">3</div>';
+  renderBench(); renderCer(); renderGauge();
+
+  switchView('court');
+
+  saySys(`<b>개정 1</b> · 증인 07(모둠 3)의 보고서가 증언대로 올라왔습니다. 배심원 4인이 소집되었습니다.`);
+  setTimeout(()=>sayMe(text.replace(/\n/g,'<br>')),280);
+
+  const order = ['newton','curie','einstein','aristotle'];
+  order.forEach((k,i)=>{
+    setTimeout(()=>{
+      setStat(k,'active','질문 중');
+      sayJuror(k, c.q[k]).classList.add('n'+k);
+      setTimeout(()=>setStat(k,'','질문 완료'), 500);
+    }, 620 + i*620);
+  });
+  setTimeout(()=>{
+    saySys(`<b>증인에게 발언권</b> · 배심원의 질문에 근거를 붙여 반박하십시오.`);
+    state.awaiting = true;
+  }, 620+4*620+120);
+}
+
+/* ── 반박 분석 ───────────────────────────── */
+function axisHits(text, key){
+  const t = text.replace(/\s+/g,' ');
+  return AXIS_KEYS[key].filter(w=>t.includes(w)).length;
+}
+function rebuttalResponse(key, h, strong){
+  const R = {
+    newton: {
+      s:'비율로 말했습니다. 그것이 제가 들으려던 문장입니다. 기록에 남기겠습니다.',
+      p:'숫자가 하나 나왔습니다. 다만 그것이 무엇과 무엇의 비인지는 아직 말하지 않았습니다.',
+      n:'아직 수치가 없습니다. 증인의 결론을 지탱할 비례를 다시 요구합니다.'
+    },
+    curie: {
+      s:'대조군을 세웠군요. 이제 그 실험은 한 번의 관찰이 아니라 증거입니다.',
+      p:'조건을 맞추려는 시도는 보입니다. 반복 기록까지 붙으면 제 표를 받을 수 있습니다.',
+      n:'여전히 조건이 하나뿐입니다. 비교 대상 없는 측정은 측정이 아니라 관찰일 뿐입니다.'
+    },
+    einstein: {
+      s:'전제를 스스로 의심했습니다. 좋습니다. 이제 그 결론은 조건을 달고 살아남았습니다.',
+      p:'조금 나아졌습니다. 그러나 "만약 그 전제가 틀렸다면"에 대한 답은 아직 없습니다.',
+      n:'당연한 것을 그대로 두었습니다. 저는 그 당연함이 틀렸을 경우를 묻고 있습니다.'
+    },
+    aristotle: {
+      s:'내 눈이 틀렸다는 것을 데이터로 보여 주었군. 이천 년 만에 처음 있는 일이네. 내 표를 주지.',
+      p:'말은 좋네. 그러나 나는 여전히 내일 아침 쇠공이 먼저 떨어지는 것을 보게 될 걸세.',
+      n:'증인은 여전히 내 눈을 반박하지 못했네. 나는 내 눈을 믿겠네.'
+    }
+  }[key];
+  return h>=2 ? R.s : h===1 ? R.p : R.n;
+}
+
+function submitRebuttal(){
+  const text = $('#rebuttal').value.trim();
+  if(text.length < 12){ alert('반박을 조금 더 구체적으로 써 주세요.'); return; }
+  const c = CASES[state.caseKey];
+  const stub = {C:0,E:0,R:0}, has={C:[],E:[],R:[]};
+  Object.values(JURORS).forEach(j=>{
+    const h = axisHits(text, j.key);
+    has[j.axis].push(h);
+    if(j.key==='aristotle' && h>=2) has.R.push(h);
+  });
+  const wasRound = state.round;
+  const cap = wasRound === 1 ? 2.2 : 2.0;
+  ['C','E','R'].forEach(a=>{
+    const h = Math.max(0, ...has[a]);
+    stub[a] = h>=2 ? Math.min(cap, 1.1 + 0.35*h) : h===1 ? Math.min(cap, 0.7) : 0;
+  });
+  if(state.evidence){ stub.E = Math.min(cap, stub.E + 0.5); }
+
+  state.scores = {
+    C: clamp(c.base.C + state.gain.C + stub.C, 0, 5),
+    E: clamp(c.base.E + state.gain.E + stub.E, 0, 5),
+    R: clamp(c.base.R + state.gain.R + stub.R, 0, 5)
+  };
+  state.gain = {C: state.gain.C+stub.C, E: state.gain.E+stub.E, R: state.gain.R+stub.R};
+  state.rebuttals.push(text);
+  state.round++;
+
+  $('#roundDots').innerHTML = wasRound === 1
+    ? '<div class="rd done">1</div><div class="rd on">2</div><div class="rd">3</div>'
+    : '<div class="rd done">1</div><div class="rd done">2</div><div class="rd on">3</div>';
+  sayMe(text.replace(/\n/g,'<br>'));
+  $('#rebuttal').value = '';
+
+  const order = ['newton','curie','einstein','aristotle'];
+  lineCount = 0;
+  order.forEach((k,i)=>{
+    const h = axisHits(text, k);
+    setTimeout(()=>{
+      setStat(k, h>=2?'ack':'', h>=2?'인정':'재차 질문');
+      sayJuror(k, rebuttalResponse(k, h));
+    }, 380 + i*520);
+  });
+
+  setTimeout(()=>{
+    renderCer();
+    const s = state.scores;
+    saySys(`<b>배심원 갱신</b> · C ${r1(s.C)} / E ${r1(s.E)} / R ${r1(s.R)} — 배심원이 다시 계산했습니다.`);
+    $('#btnRebuttal').style.display='none';
+    $('#btnVerdict').style.display='';
+    $('#composerHint').innerHTML = '평결을 선고할 수 있습니다. 더 보강하려면 재심에서 이어서 답하십시오.';
+    $('#rebuttal').value = ''; $('#rebuttal').disabled = true;
+    precompute();
+  }, 380 + 4*520 + 260);
+}
+
+function addEvidence(){
+  const c = CASES[state.caseKey];
+  state.evidence = true;
+  $('#evidenceBox').style.display='';
+  $('#evidenceText').textContent = c.evidence;
+  const ta = $('#rebuttal');
+  ta.disabled = false; ta.value = (ta.value ? ta.value+'\n\n' : '') + c.evidence;
+  $('#btnRebuttal').disabled = false;
+  toast('증거가 기록에 추가되었습니다 — 배심원은 숫자를 요구합니다');
+}
+
+function toast(msg){
+  let el = document.createElement('div');
+  el.textContent = msg;
+  el.style.cssText='position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(201,164,92,.95);color:#1a1206;padding:10px 18px;border-radius:4px;font-size:13px;font-weight:600;z-index:99;box-shadow:0 12px 30px -14px #000';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2600);
+}
+
+/* ── 평결 계산 ───────────────────────────── */
+function precompute(){
+  const s = state.scores;
+  const all = state.rebuttals.join(' ');
+  const h = k => axisHits(all, k);
+  const b = CASES[state.caseKey].base;
+  state.votes = {
+    newton: h('newton') >= 2 || b.R >= 4.6,
+    curie: h('curie') >= 2 || b.E >= 4.6,
+    einstein: h('einstein') >= 2 || b.C >= 4.6,
+    aristotle: h('aristotle') >= 3 || (b.E >= 4.4 && b.R >= 4.4)
+  };
+  const t = Object.values(state.votes).filter(Boolean).length;
+  state.split = Math.round((1 - Math.abs(t-2)/2)*100)/100;
+  const total = s.C+s.E+s.R;
+  state.verdict = (total >= 12.2 && t >= 3) ? '전면 인용' : (total >= 8.5 ? '일부 인용' : '각하');
+  renderGauge();
+  return {total, t};
+}
+
+function pickCitations(rebuttals, report){
+  const out=[], seen=new Set();
+  const add=(t,w)=>{
+    t.split(/(?<![0-9])[.?!]\s*|\n+/).map(x=>x.trim()).filter(x=>x.length>10).forEach(s=>{
+      if(/(소리를 듣고|짐작|아마|느낌|대충)/.test(s)) return;
+      let k=w;
+      if(/[0-9]/.test(s)) k+=2;
+      if(/(초|회|g|kg|mL|%|번|평균|진공|비율)/.test(s)) k+=1;
+      if(/(대조|반복|비교|측정|때문|따라서|즉|밀도|예측)/.test(s)) k+=1;
+      if(!seen.has(s)){ seen.add(s); out.push({s,k}); }
+    });
+  };
+  rebuttals.forEach(t=>add(t,3));
+  add(report,0);
+  return out.sort((a,b)=>b.k-a.k).slice(0,3).map(x=>x.s);
+}
+
+function rule(){
+  const c = CASES[state.caseKey];
+  const {total, t} = precompute();
+  state.ruled = true;
+  const s = state.scores;
+  const combined = [c.report, ...state.rebuttals].join(' ').replace(/\s+/g,' ');
+  const rej = c.issues.filter(i=>!i.fix.some(w=>combined.includes(w)));
+  const cite = pickCitations(state.rebuttals, c.report);
+
+  $('#vSeal').textContent = state.verdict;
+  $('#vSeal').style.fontSize = state.verdict.length>4 ? '14px' : '17px';
+  $('#vSubject').textContent = `${c.title} — ${c.sub}`;
+  $('#vCaseNo').textContent = `사건 2027-과학-003 · 증인 07 · ${state.round===3?'재심 평결':'제1심 평결'}`;
+  $('#vTitle').textContent = state.round===3 ? '재 심 평 결 문' : '평 결 문';
+
+  $('#vSummary').textContent = state.verdict === '전면 인용'
+    ? `증인의 결론은 근거와 추론의 사슬을 유지합니다. 배심원 4인 중 ${t}인이 인용에 동의했고, 기각된 근거는 ${rej.length}건입니다.`
+    : state.verdict === '일부 인용'
+      ? `증인의 주장은 살아남았습니다. 다만 ${rej.length}건의 근거가 기각되었으므로, 재심에서 이를 보강하면 평결이 뒤집힐 수 있습니다.`
+      : `결론은 분명하나 이를 지탱하는 근거가 부족합니다. 재판부는 증인의 주장을 받아들이지 않으며, 아래 재심 과제부터 다시 시작하십시오.`;
+
+  $('#vCite').innerHTML = cite.length
+    ? cite.map(x=>`<li>“<span class="q">${x}</span>”</li>`).join('')
+    : '<li>인용된 근거가 없습니다.</li>';
+
+  $('#vReject').innerHTML = rej.length
+    ? rej.map(i=>`<li><b>${i.who} 배심원</b> — ${i.label}</li>`).join('')
+    : '<li>기각된 근거가 없습니다. 배심원 만장일치로 모든 근거가 유지되었습니다.</li>';
+
+  const note = (key, txt) => `<li><b>${JURORS[key].name}</b> — ${txt}</li>`;
+  $('#vNotes').innerHTML = [
+    note('newton', state.votes.newton ? `R ${r1(s.R)}. “비례를 갖춘 결론입니다. 인용합니다.”` : `R ${r1(s.R)}. “무엇과 무엇의 비인지 끝내 답하지 않았습니다.”`),
+    note('curie', state.votes.curie ? `E ${r1(s.E)}. “대조와 반복이 갖춰졌습니다. 제 표를 드립니다.”` : `E ${r1(s.E)}. “조건 하나로는 결론을 지탱할 수 없습니다.”`),
+    note('einstein', state.votes.einstein ? `C ${r1(s.C)}. “전제를 의심한 주장입니다. 조건이 살아 있습니다.”` : `C ${r1(s.C)}. “당연한 것을 그대로 둔 주장입니다.”`),
+    note('aristotle', state.votes.aristotle ? `“내 눈을 데이터로 반박한 증인은 드물지. 내 표를 주겠네.”` : `“증인은 아직 내 눈을 이기지 못했네.”`)
+  ].join('');
+
+  $('#vTasks').innerHTML = (state.verdict==='전면 인용'
+    ? ['심화: 같은 원리로 다른 사건(다른 단원)에 적용해 결론 쓰기', ...c.tasks.slice(0,2)]
+    : c.tasks).map(x=>`<li>${x}</li>`).join('');
+
+  $('#vScore').textContent = total.toFixed(1) + ' / 15';
+  $('#vRubric').textContent = `주장 ${r1(s.C)} · 근거 ${r1(s.E)} · 추론 ${r1(s.R)}`;
+  $('#sVerdict').textContent = state.verdict;
+  $('#sSplit').textContent = state.split.toFixed(2);
+  $('#sVote').textContent = `${t} : ${4-t}`;
+  $('#sJurors').innerHTML = Object.entries(state.votes).map(([k,v])=>
+    `<div class="kv"><span>${JURORS[k].name.split(' ')[0]}</span><b style="color:${v?'#8fd6cd':'#eaa6ab'}">${v?'인용':'기각'}</b></div>`).join('');
+  $('#sPrecedent').textContent = c.precedent;
+
+  switchView('verdict');
+  precompute();
+}
+
+/* ── 교사실 ──────────────────────────────── */
+const CLASS_DATA = [
+  {n:'증인 01', c:'자유낙하', s:{C:4.2,E:4.0,R:4.3}, v:'전면 인용', sp:0.0, ap:true},
+  {n:'증인 04', c:'자유낙하', s:{C:3.5,E:2.8,R:2.4}, v:'일부 인용', sp:1.0, ap:false},
+  {n:'증인 07', c:'자유낙하', s:{C:3.0,E:2.0,R:1.5}, v:'각하',  sp:0.5, ap:false},
+  {n:'증인 09', c:'밀도·부력', s:{C:4.4,E:4.6,R:4.5}, v:'전면 인용', sp:0.0, ap:true},
+  {n:'증인 12', c:'헬몬트',  s:{C:3.5,E:4.0,R:2.5}, v:'일부 인용', sp:1.0, ap:false},
+  {n:'증인 15', c:'질량보존', s:{C:2.8,E:3.5,R:2.0}, v:'각하',  sp:0.5, ap:false}
+];
+function renderTeacher(){
+  $('#tBody').innerHTML = CLASS_DATA.map(d=>{
+    const tot = (d.s.C+d.s.E+d.s.R).toFixed(1);
+    const pil = d.v==='전면 인용' ? 'ok' : d.v==='일부 인용' ? 'mid' : 'bad';
+    return `<tr>
+      <td>${d.n}</td><td style="color:var(--mut)">${d.c}</td>
+      <td style="text-align:center;font-family:ui-monospace,monospace">${r1(d.s.C)}·${r1(d.s.E)}·${r1(d.s.R)}</td>
+      <td><span class="pill ${pil}">${d.v}</span></td>
+      <td><span class="splitbar"><i style="width:${Math.round(d.sp*100)}%"></i></span> <span style="font-family:ui-monospace,monospace;color:var(--mut)">${d.sp.toFixed(2)}</span></td>
+      <td style="text-align:center"><input type="checkbox" class="appr" ${d.ap?'checked':''}></td>
+    </tr>`;
+  }).join('');
+  const heat = [9,14,11,8,6,7,5,4];
+  const max = Math.max(...heat);
+  $('#heatGrid').innerHTML = heat.map(v=>{
+    const a = 0.12 + 0.78*(v/max);
+    return `<div class="hcell" style="background:rgba(201,164,92,${a.toFixed(2)});color:${a>0.55?'#1a1206':'#e6dcc6'}">${v}</div>`;
+  }).join('');
+  const MIS = [
+    ['공기저항을 변인으로 못 세움',14],['한 번의 관찰로 일반화',11],['무게와 힘을 혼동',9],
+    ['대조군 없음',8],['광합성 기체 누락',7],['질량보존(열린계)',6],['밀도와 무게 혼동',5],['상관을 인과로 비약',4]
+  ];
+  $('#misList').innerHTML = MIS.map(([n,v])=>`
+    <div class="mis"><span class="n">${v}</span><span class="b" style="width:${v/max*150}px"></span><span>${n}</span></div>`).join('');
+}
+
+/* ── 역할카드 ────────────────────────────── */
+const ROLE_CARDS = [
+  {k:'newton', role:'수리적 엄밀성 심문관', ask:['그 수치는 무엇과 무엇의 비입니까?','부피가 달라도 성립한다는 것을 비율로 보여 주시오.','당신의 결론이 틀렸다면 어떤 숫자가 나와야 합니까?'], tip:'말투: 정중하지만 딱딱하게. "증인,"으로 문장을 시작한다.'},
+  {k:'curie', role:'실험 설계 검증관', ask:['대조군은 어디에 있습니까?','같은 실험을 몇 번 반복했습니까?','두 물체에서 무게 말고 다른 조건도 같았습니까?'], tip:'말투: 감정 없이 정확하게. 관찰과 측정을 구분해서 말한다.'},
+  {k:'einstein', role:'전제 심문관', ask:['그 "당연한 것"이 정말 당연합니까?','만약 조건이 하나 바뀐다면 당신의 결론은 어떻게 됩니까?','공기를 모두 빼낸 방에서도 같은 결론입니까?'], tip:'말투: 사고실험을 제안하듯. "만약 ~라면"으로 묻는다.'},
+  {k:'aristotle', role:'직관 변호인 · 오개념 대변', ask:['나는 이천 년 동안 내 눈으로 봐 왔네. 증인은 나를 반박할 수 있나?','무거운 것이 먼저 떨어지는 것은 눈으로 보이지 않나?','당신의 말과 내 직관은 무엇이 다른가?'], tip:'말투: 위트 있게, 확신에 차서. 학생의 오개념을 대신 말해 준다.'}
+];
+function renderRoleCards(){
+  $('#roleCards').innerHTML = ROLE_CARDS.map(c=>{
+    const j = JURORS[c.k];
+    return `<div class="rcard">
+      <div class="rh">${medal(j.sym)}<div><h4>${j.name}</h4><small>${j.era} · ${c.role}</small></div></div>
+      <div class="lens">잣대 · ${j.lens} / 담당 ${j.axis} · ${j.axisName}</div>
+      <ol>${c.ask.map(a=>`<li>${a}</li>`).join('')}</ol>
+      <div class="tip">${c.tip}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ── 화면 전환 ───────────────────────────── */
+function switchView(name){
+  $$('.view').forEach(v=>v.classList.remove('on'));
+  const el = $('#v-'+name); if(el) el.classList.add('on');
+  $$('.tab').forEach(t=>t.classList.toggle('on', t.dataset.view===name));
+  if(name==='verdict' && !state.ruled){
+    $('#vSummary').textContent = '증언대에서 배심원을 소집하고 반대신문을 마치면 이곳에 평결문이 생성됩니다.';
+  }
+  if(name==='teacher') renderTeacher();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── 이벤트 ─────────────────────────────── */
+$$('.tab').forEach(t=>t.onclick=()=>switchView(t.dataset.view));
+$('#reportText').addEventListener('input', e=>{
+  $('#charCount').textContent = e.target.value.length + '자';
+});
+$('#btnConvene').onclick = convene;
+$('#btnRebuttal').onclick = submitRebuttal;
+$('#btnEvidence').onclick = addEvidence;
+$('#btnVerdict').onclick = rule;
+$('#rebuttal').addEventListener('input', e=>{
+  $('#btnRebuttal').disabled = e.target.value.trim().length < 12;
+});
+$('#btnAppeal').onclick = ()=>{
+  if(!state.ruled) return;
+  state.ruled = false; state.round = 3; state.votes = {}; state.split = 0;
+  switchView('court');
+  $('#transcript').innerHTML = '';
+  $('#roundDots').innerHTML = '<div class="rd done">1</div><div class="rd done">2</div><div class="rd on">3</div>';
+  $('#btnVerdict').style.display='none';
+  $('#btnRebuttal').style.display=''; $('#btnRebuttal').disabled=true;
+  $('#rebuttal').disabled=false; $('#rebuttal').value='';
+  $('#composerHint').innerHTML = '<b>재심</b> — 기각된 근거를 하나 골라 보강하십시오. 평결이 바뀔 수 있습니다.';
+  lineCount = 0;
+  saySys(`<b>재심 개정</b> · 증인 07이 재심을 신청했습니다. 기각 사유: ${[...new Set(CASES[state.caseKey].issues.map(i=>i.who))].join(' · ')}`);
+  $$('.jcard').forEach(c=>setStat(c.id.replace('jc-',''),'','재심 대기'));
+  renderGauge();
+};
+$('#btnCopy').onclick = ()=>{
+  const txt = $('#paper').innerText.replace(/\n{3,}/g,'\n\n');
+  navigator.clipboard.writeText(txt).then(()=>{
+    const el=$('#copyOk'); el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),1800);
+  }).catch(()=>toast('복사할 수 없습니다 — 직접 선택해 주세요'));
+};
+$('#chipCustom').onclick = ()=>{
+  state.caseKey='fall'; selectCase('fall');
+  $('#reportText').value=''; $('#charCount').textContent='0자';
+  $('#caseHint').textContent='직접 입력 — 다른 단원·다른 보고서';
+  $$('.case').forEach(c=>c.classList.remove('on'));
+  $('#reportText').focus();
+};
+
+/* ── 시작 ───────────────────────────────── */
+renderJuryPreview();
+renderCases();
+renderRoleCards();
+selectCase('fall');
+renderTeacher();
+</script>
+</body>
+</html>
